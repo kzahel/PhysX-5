@@ -269,7 +269,10 @@ void PxThreadImpl::yield()
 
 void PxThreadImpl::yieldProcessor()
 {
-#if (PX_ARM || PX_A64)
+#if PX_EMSCRIPTEN
+	// WebAssembly has no equivalent CPU pause instruction here.
+	__asm__ __volatile__("" ::: "memory");
+#elif (PX_ARM || PX_A64)
 	__asm__ __volatile__("yield");
 #else
 	__asm__ __volatile__("pause");

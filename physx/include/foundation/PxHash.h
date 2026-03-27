@@ -86,8 +86,9 @@ PX_FORCE_INLINE uint32_t PxComputeHash(const uint64_t key)
 	return uint32_t(UINT32_MAX & k);
 }
 
-#if PX_APPLE_FAMILY
-// hash for size_t, to make gcc happy
+#if PX_APPLE_FAMILY || PX_EMSCRIPTEN
+// hash for size_t, to make clang/libc++ happy on platforms where it is a
+// distinct unsigned type.
 PX_INLINE uint32_t PxComputeHash(const size_t key)
 {
 #if PX_P64_FAMILY
@@ -160,4 +161,3 @@ struct PxHash<const char*>
 #endif
 
 #endif
-
