@@ -93,7 +93,9 @@ PxMutexImpl::PxMutexImpl()
 	pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE);
 #if PX_LINUX && !defined(__ANDROID__)
 	pthread_mutexattr_setprotocol(&attr, gMutexProtocol);
+#if !defined(__EMSCRIPTEN__)
 	pthread_mutexattr_setprioceiling(&attr, 0);
+#endif
 #endif
 	pthread_mutex_init(&getMutex(this)->lock, &attr);
 	pthread_mutexattr_destroy(&attr);
